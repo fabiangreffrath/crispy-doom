@@ -91,6 +91,7 @@ jobs:
           install: >-
             autotools
             unzip
+            zip
             ${{ matrix.config.msys-env }}-python-pip
             ${{ matrix.config.msys-env }}-gcc
             ${{ matrix.config.msys-env }}-SDL2
