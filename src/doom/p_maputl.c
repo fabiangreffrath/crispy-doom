@@ -679,10 +679,20 @@ PIT_CompatAddLineIntercepts(line_t *ld)
         return false; // stop checking
     }
 
+    check_intercept(); // [crispy] remove INTERCEPTS limit
     intercept_p->frac = frac;
     intercept_p->isaline = true;
     intercept_p->d.line = ld;
     InterceptsOverrun(intercept_p - intercepts, intercept_p);
+    // [crispy] intercepts overflow guard
+    if (intercept_p - intercepts == MAXINTERCEPTS_ORIGINAL + 1)
+    {
+	if (crispy->crosshair & CROSSHAIR_INTERCEPT)
+	    return false;
+	else
+	    // [crispy] print a warning
+	    fprintf(stderr, "PIT_CompatAddLineIntercepts: Triggered INTERCEPTS overflow!\n");
+    }
     intercept_p++;
 
     return true; // continue
