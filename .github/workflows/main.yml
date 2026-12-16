@@ -90,7 +90,7 @@ jobs:
           path-type: inherit
           install: >-
             autotools
-            zip
+            unzip
             ${{ matrix.config.msys-env }}-python-pip
             ${{ matrix.config.msys-env }}-gcc
             ${{ matrix.config.msys-env }}-SDL2
