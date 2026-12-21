@@ -2,18 +2,16 @@ name: Continuous Integration
 
 on:
   push:
-    branches:
-      - "master"
     tags:
       - "*"
     paths-ignore:
       - "**.md"
   pull_request:
-    branches:
-      - "master"
     paths-ignore:
       - "**.md"
   workflow_dispatch:
+  schedule:  # Nightly build
+    - cron: "0 3 * * *"
 
 jobs:
   build:
@@ -33,11 +31,6 @@ jobs:
 
           - name: macOS Clang
             os: macos-latest
-            compiler: clang
-            shell: bash
-
-          - name: macOS x86 Clang
-            os: macos-15-intel
             compiler: clang
             shell: bash
 
@@ -79,7 +72,12 @@ jobs:
             sdl2_net \
             libpng \
             libsamplerate \
-            fluid-synth
+            fluid-synth \
+            readline
+          # We need to set the path to the Homebrew version of readline
+          # explicitly, because it is a "keg-only" package. This is a
+          # dependency of SDL2_mixer.
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
 
       - name: Install dependencies (MSYS2)
         if: runner.os == 'Windows'
