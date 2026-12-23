@@ -100,6 +100,7 @@ static const bex_string_t bex_stringtable[] = {
     // [NS] Beta pickups.
     {"BETA_BONUS3", BETA_BONUS3},
     {"BETA_BONUS4", BETA_BONUS4},
+    {"HUSTR_SECRETFOUND", HUSTR_SECRETFOUND},
     // part 3 - messages when keys are needed
     {"PD_BLUEO", PD_BLUEO},
     {"PD_REDO", PD_REDO},

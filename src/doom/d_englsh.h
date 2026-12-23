@@ -253,6 +253,8 @@
 #define HUSTR_31	"level 31: wolfenstein"
 #define HUSTR_32	"level 32: grosse"
 
+#define HUSTR_SECRETFOUND   "A secret is revealed!"
+
 #define PHUSTR_1	"level 1: congo"
 #define PHUSTR_2	"level 2: well of souls"
 #define PHUSTR_3	"level 3: aztec"
