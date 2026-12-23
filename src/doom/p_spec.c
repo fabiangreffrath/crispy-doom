@@ -37,6 +37,8 @@
 #include "w_wad.h"
 #include "r_swirl.h" // [crispy] R_InitDistortedFlats()
 
+#include "dstrings.h"
+
 #include "r_local.h"
 #include "p_local.h"
 
@@ -49,8 +51,6 @@
 
 // Data.
 #include "sounds.h"
-
-#define HUSTR_SECRETFOUND	"A secret is revealed!"
 
 //
 // Animating textures and planes
@@ -1197,7 +1197,7 @@ void P_PlayerInSpecialSector (player_t* player)
 	    sfx_id = I_GetSfxLumpNum(&S_sfx[sfx_secret]) != -1 ? sfx_secret :
 	             I_GetSfxLumpNum(&S_sfx[sfx_itmbk]) != -1 ? sfx_itmbk : -1;
 
-	    player->centermessage = (crispy->secretmessage == SECRETMESSAGE_COUNT) ? str_count : HUSTR_SECRETFOUND;
+	    player->centermessage = (crispy->secretmessage == SECRETMESSAGE_COUNT) ? str_count : DEH_String(HUSTR_SECRETFOUND);
 	    if (sfx_id != -1)
 		S_StartSound(NULL, sfx_id);
 	}

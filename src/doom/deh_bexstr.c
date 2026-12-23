@@ -198,6 +198,7 @@ static const bex_string_t bex_stringtable[] = {
     {"HUSTR_30", HUSTR_30},
     {"HUSTR_31", HUSTR_31},
     {"HUSTR_32", HUSTR_32},
+    {"HUSTR_SECRETFOUND", HUSTR_SECRETFOUND},
     {"PHUSTR_1", PHUSTR_1},
     {"PHUSTR_2", PHUSTR_2},
     {"PHUSTR_3", PHUSTR_3},
