@@ -57,6 +57,12 @@ endif()
 
 option(CRISPY_TRUECOLOR "True color rendering" OFF)
 
+# [Crispy] Check for zlib.
+find_package(zlib)
+if(zlib_FOUND)
+    set(HAVE_LIBZ TRUE)
+endif()
+
 # Check for libsamplerate.
 find_package(SampleRate)
 if(SampleRate_FOUND)
