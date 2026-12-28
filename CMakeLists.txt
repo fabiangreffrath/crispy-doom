@@ -55,6 +55,7 @@ else()
     add_compile_definitions(DISABLE_SDL2NET=1)
 endif()
 
+option(HAVE_LIBZ "Support compressed ZDBSP nodes" ON)
 option(CRISPY_TRUECOLOR "True color rendering" OFF)
 
 # Check for libsamplerate.
